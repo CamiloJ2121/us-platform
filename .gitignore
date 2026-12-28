@@ -48,3 +48,15 @@ Thumbs.db
 .nx/polygraph
 .nx/self-healing
 .nx/migrate-runs
+
+# Next.js
+.next
+out
+test-output
+vitest.config.*.timestamp*
+.vitest
+
+vite.config.*.timestamp*
+
+storybook-static
+*storybook.log

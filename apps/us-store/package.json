@@ -1,0 +1,15 @@
+{
+  "name": "@org/us-store",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "sourceRoot": "apps/us-store/src"
+  },
+  "dependencies": {
+    "@org/design-system": "workspace:*",
+    "@org/seo": "workspace:*",
+    "next": "~16.5.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

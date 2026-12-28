@@ -2,6 +2,19 @@
   "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": [],
+  "references": [
+    {
+      "path": "./apps/us-store-e2e"
+    },
+    {
+      "path": "./apps/us-store"
+    },
+    {
+      "path": "./packages/design-system"
+    },
+    {
+      "path": "./packages/seo"
+    }
+  ],
   "compilerOptions": {}
 }

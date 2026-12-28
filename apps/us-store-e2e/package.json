@@ -1,0 +1,10 @@
+{
+  "name": "@org/us-store-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@org/us-store"
+    ]
+  }
+}
