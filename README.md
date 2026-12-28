@@ -1,86 +1,162 @@
-# New Nx Repository
+# US Platform — Monorepo de E-commerce
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+Prueba de concepto de arquitectura frontend para una plataforma de comercio electrónico, construida con **Nx, Next.js, React y TypeScript**.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+El objetivo es demostrar una arquitectura modular y escalable, con aplicaciones y paquetes compartidos, un Design System centralizado, herramientas de SEO reutilizables, documentación de componentes y automatización de procesos de integración continua.
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/docs/technologies/typescript/introduction?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+## Arquitectura
 
-## Generate a library
-
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
+```text
+us-platform/
+├── apps/
+│   ├── us-store/              # Aplicación de e-commerce con Next.js
+│   └── us-store-e2e/          # Configuración de pruebas E2E
+│
+├── packages/
+│   ├── design-system/         # Componentes de interfaz compartidos
+│   └── seo/                   # Utilidades SEO reutilizables
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml             # Pipeline de integración continua
+│
+├── nx.json
+├── package.json
+└── pnpm-workspace.yaml
 ```
 
-## Run tasks
+## Decisiones arquitectónicas
 
-To build the library use:
+### Nx Monorepo
 
-```sh
-npx nx run pkg1:build
+Se utiliza Nx para centralizar la administración de aplicaciones y paquetes dentro de un único repositorio.
+
+Permite:
+- Gestionar dependencias entre proyectos.
+- Ejecutar tareas de forma independiente.
+- Aprovechar el caché de compilación.
+- Visualizar las relaciones mediante el grafo de dependencias.
+- Facilitar la evolución de múltiples aplicaciones y paquetes compartidos.
+
+### Design System compartido
+
+Se implementa un paquete independiente de componentes React para centralizar elementos de interfaz y evitar duplicación entre aplicaciones.
+
+Incluye:
+- Componente Button reutilizable.
+- Variantes visuales y tamaños configurables.
+- Tipado con TypeScript.
+- Estilos encapsulados mediante CSS Modules.
+- Pruebas unitarias.
+- Documentación y exploración visual con Storybook.
+
+### Versionado independiente
+
+Se configura Nx Release para gestionar el versionado del Design System de manera independiente.
+
+Esto permite evolucionar y publicar paquetes compartidos sin obligar a versionar todas las aplicaciones del monorepo.
+
+### Paquete SEO compartido
+
+Se incorpora un paquete centralizado para reutilizar funcionalidades SEO entre aplicaciones.
+
+Incluye:
+- Generación de metadatos.
+- URLs canónicas.
+- Open Graph y Twitter Cards.
+- Directivas de indexación.
+- Datos estructurados JSON-LD para productos.
+- Datos estructurados JSON-LD para breadcrumbs.
+
+### Aplicación Next.js
+
+La aplicación utiliza App Router y las funcionalidades nativas de Next.js para implementar:
+- Páginas de productos.
+- Metadatos dinámicos.
+- Renderizado del contenido desde el servidor.
+- Generación de `robots.txt`.
+- Generación de `sitemap.xml`.
+
+## Tecnologías utilizadas
+
+| Área | Tecnologías |
+|---|---|
+| Monorepo | Nx, pnpm |
+| Frontend | Next.js, React, TypeScript |
+| Estilos | CSS Modules |
+| Design System | Storybook |
+| Testing | Vitest, React Testing Library |
+| E2E | Playwright (configuración inicial) |
+| SEO | Next.js Metadata API, JSON-LD, Schema.org |
+| CI/CD | GitHub Actions |
+| Versionado | Nx Release |
+
+## Instalación y ejecución
+
+### Requisitos
+
+- Node.js 22.18 o superior.
+- pnpm 12.31.0.
+
+### Instalar dependencias
+
+```bash
+pnpm install
 ```
 
-To run any task with Nx use:
+### Ejecutar la aplicación
 
-```sh
-npx nx run <project-name>:<target>
+```bash
+pnpm nx dev @org/us-store
 ```
 
-These targets are either [inferred automatically](https://nx.dev/docs/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+Abrir [http://localhost:3000](http://localhost:3000).
 
-[More about running tasks in the docs &raquo;](https://nx.dev/docs/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### Compilar la aplicación
 
-## Versioning and releasing
-
-To version and release the library use
-
-```
-npx nx release
+```bash
+pnpm nx build @org/us-store
 ```
 
-Pass `--dry-run` to see what would happen without actually releasing the library.
+### Ejecutar pruebas
 
-[Learn more about Nx release &raquo;](https://nx.dev/docs/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Keep TypeScript project references up to date
-
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
-
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
-
-```sh
-npx nx sync
+```bash
+pnpm nx test @org/design-system
+pnpm nx test @org/seo
 ```
 
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
+### Ejecutar Storybook
 
-```sh
-npx nx sync:check
+```bash
+pnpm nx storybook @org/design-system
 ```
 
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
+### Visualizar el grafo de dependencias
 
-## Install Nx Console
+```bash
+pnpm nx graph
+```
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+## Integración continua (CI)
 
-[Install Nx Console &raquo;](https://nx.dev/docs/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Se incorpora un workflow de GitHub Actions para automatizar validaciones del repositorio.
 
-## 🔗 Learn More
+El pipeline contempla:
+- Instalación de dependencias.
+- Análisis estático del Design System.
+- Verificación de tipos.
+- Ejecución de pruebas unitarias.
+- Construcción de Storybook.
+- Compilación de la aplicación Next.js.
 
-- [Nx Documentation](https://nx.dev/docs)
-- [Crafting Your Workspace Tutorial](https://nx.dev/docs/getting-started/tutorials/crafting-your-workspace)
-- [Module Boundaries](https://nx.dev/docs/features/enforce-module-boundaries)
-- [Releasing Packages](https://nx.dev/docs/features/manage-releases)
-- [Nx Plugins](https://nx.dev/docs/concepts/nx-plugins)
-- [Nx Cloud](https://nx.dev/nx-cloud)
+## Alcance de la prueba de concepto
 
-## 💬 Community
+El proyecto se enfoca en demostrar decisiones de arquitectura frontend, modularidad, reutilización y capacidad de evolución.
 
-Join the Nx community:
+Los datos de productos y categorías son ilustrativos. No se trata de una plataforma de comercio electrónico lista para producción.
 
-- [Discord](https://go.nx.dev/community)
-- [X (Twitter)](https://twitter.com/nxdevtools)
-- [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [YouTube](https://www.youtube.com/@nxdevtools)
-- [Blog](https://nx.dev/blog)
+---
+
+**Autor:** Camilo Jaime
+
+**GitHub:** [CamiloJ2121](https://github.com/CamiloJ2121)
